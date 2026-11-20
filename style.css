@@ -402,6 +402,15 @@
       border-radius: var(--radius-sm);
     }
     
+    .social-links .icon-openalex {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      background-color: currentColor;
+      -webkit-mask: url("icon/openalex.svg") center / contain no-repeat;
+      mask: url("icon/openalex.svg") center / contain no-repeat;
+    }
+    
     .social-links i {
       font-size: 20px;
     }
