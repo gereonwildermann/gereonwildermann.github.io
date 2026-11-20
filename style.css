@@ -800,6 +800,45 @@
       font-style: italic;
     }
 
+    /* Research metrics */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-md);
+    }
+
+    @media (min-width: 700px) {
+      .metrics-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .metric {
+      padding: var(--space-md);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      text-align: center;
+    }
+
+    .metric dt {
+      color: var(--gray-500);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .metric dd {
+      color: var(--gray-900);
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: var(--space-xs);
+    }
+
+    .metrics-source {
+      color: var(--gray-500);
+      font-size: 0.85rem;
+      margin-top: var(--space-md);
+    }
+
     .event-meta {
       display: flex;
       flex-wrap: wrap;

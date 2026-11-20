@@ -94,6 +94,19 @@
     <div class="main-and-footer">
       <main id="main" class="main-content">
         <a class="download-button" href="./files/citations.bib" download aria-label="Download bibliography (.bib)">Download Bibliography (.bib)</a>
+        <!-- Research metrics: values come from data/metrics.json, refreshed weekly by
+             .github/workflows/update-metrics.yml (OpenAlex). Uncomment to show.
+        <section id="research_metrics">
+          <h2>Research Metrics</h2>
+          <dl class="metrics-grid">
+            <div class="metric"><dt>Publications</dt><dd data-metric="works">–</dd></div>
+            <div class="metric"><dt>Citations</dt><dd data-metric="citations">–</dd></div>
+            <div class="metric"><dt>h-index</dt><dd data-metric="h_index">–</dd></div>
+            <div class="metric"><dt>i10-index</dt><dd data-metric="i10_index">–</dd></div>
+          </dl>
+          <p class="metrics-source">Source: <a href="https://openalex.org/A5117134530" target="_blank" rel="noopener noreferrer">OpenAlex</a><span data-metric="updated"></span></p>
+        </section>
+        -->
         <section id="journal_papers">
           <h2>Journal Papers</h2>
           <ul>
@@ -225,7 +238,22 @@
     document.addEventListener('click', function(e){ const navMenu = document.getElementById('navMenu'); const toggleBtn = document.getElementById('mobileToggle'); if(!navMenu||!toggleBtn) return; const inside = navMenu.contains(e.target); const togg = toggleBtn.contains(e.target); if(!inside && !togg) closeMobileMenu(); });
     document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeMobileMenu(); });
     document.getElementById('navMenu')?.addEventListener('click', (e)=>{ if(e.target && e.target.tagName==='A') closeMobileMenu(); });
-  document.addEventListener('DOMContentLoaded', ()=>{ setYear(); markActiveNav(); const navMenu = document.getElementById('navMenu'); updateMobileToggleIcon(navMenu && navMenu.classList.contains('active')); });
+    // Fill the research metrics section (if present) from the pre-generated data/metrics.json.
+    function loadMetrics(){
+      const section = document.getElementById('research_metrics');
+      if (!section) return;
+      fetch('data/metrics.json', { cache: 'no-cache' })
+        .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(m => {
+          section.querySelectorAll('[data-metric]').forEach(el => {
+            const key = el.dataset.metric;
+            if (key === 'updated') { if (m.updated) el.textContent = ' · updated ' + new Date(m.updated + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); }
+            else if (typeof m[key] === 'number') el.textContent = m[key].toLocaleString('en-US');
+          });
+        })
+        .catch(() => { section.hidden = true; });
+    }
+  document.addEventListener('DOMContentLoaded', ()=>{ setYear(); markActiveNav(); loadMetrics(); const navMenu = document.getElementById('navMenu'); updateMobileToggleIcon(navMenu && navMenu.classList.contains('active')); });
   </script>
 </body>
 </html>
