@@ -736,6 +736,10 @@
       display: block;
     }
 
+    .graphical-abstract a::after {
+      content: none;
+    }
+
     .graphical-abstract {
       flex-shrink: 0;
       width: 280px;
