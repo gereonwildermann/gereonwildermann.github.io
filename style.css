@@ -722,7 +722,20 @@
       font-style: italic;
       font-size: 0.9rem;
     }
-    
+
+    .paper-content .paper-doi {
+      font-size: 0.85rem;
+      color: var(--gray-500);
+    }
+
+    .paper-doi a {
+      word-break: break-all;
+    }
+
+    .graphical-abstract a {
+      display: block;
+    }
+
     .graphical-abstract {
       flex-shrink: 0;
       width: 280px;
