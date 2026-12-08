@@ -1,3 +1,16 @@
+CV generator
+============
+
+`cv_generator.py` builds a LaTeX CV (moderncv, classic style) from the website
+pages (index, cv, contact, research, teaching) and writes `files/cv.tex`.
+The GitHub Action `.github/workflows/build-cv.yml` runs it on every push that
+changes one of those pages, compiles `files/cv.pdf` and commits both; the
+"Download CV" button on cv.html links to that PDF.
+
+- Local: `python tools/cv_generator.py` (add `--pdf` if latexmk is installed)
+- Header shows only email, homepage, ORCID and GitHub (no photo, address,
+  phone or other profiles) - see `parse_personal()`.
+
 Favicon generation tools
 =======================
 
